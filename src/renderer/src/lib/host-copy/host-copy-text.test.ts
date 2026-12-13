@@ -45,7 +45,9 @@ describe('host copy readers', () => {
     expect(englishHostCopy('src/renderer/src/i18n/locales/en.json')).toEqual(HOST_COPY)
     expect(englishHostCopy('mobile/src/i18n/locales/en.json')).toEqual({
       transcriptUnavailable: HOST_COPY.transcriptUnavailable,
-      mcpServerRemoved: HOST_COPY.mcpServerRemoved
+      mcpServerRemoved: HOST_COPY.mcpServerRemoved,
+      gitAmInProgress: HOST_COPY.gitAmInProgress,
+      noMergeInProgress: HOST_COPY.noMergeInProgress
     })
   })
 

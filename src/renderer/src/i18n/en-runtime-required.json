@@ -3226,7 +3226,10 @@
     }
   },
   "hostCopy": {
+    "gitAmInProgress": "Finish or abort the git am in progress before committing.",
     "mcpServerRemoved": "Orca removed this server. Your next message restarts the chat without it.",
+    "noMergeInProgress": "There is no merge in progress.",
+    "rebaseStateChanged": "Rebase state changed while checking.",
     "skillSourceAntigravityPlugin": "Antigravity plugin {{plugin}}",
     "skillSourceClaudePlugin": "Claude plugin {{plugin}}",
     "skillSourceClaudePlugins": "Claude plugins",

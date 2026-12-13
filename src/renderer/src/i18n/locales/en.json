@@ -26953,7 +26953,8 @@
         "stackRegistrationUnavailable": "The pull request was created, but GitHub stacks are not available for this repository.",
         "stackRegistrationFailed": "The pull request was created, but GitHub could not add it to the stack. Retry to finish stack registration."
       },
-      "baseHeadTitleRequired": "base branch, head branch, and title are required."
+      "baseHeadTitleRequired": "base branch, head branch, and title are required.",
+      "baseAndTitleRequired": "base branch and title are required."
     },
     "variables": {
       "basePrompt": "Orca’s built-in prompt for this action, including the context Orca knows how to gather safely.",
@@ -34921,6 +34922,9 @@
     "skillSourceRepo": "Repo {{name}}",
     "skillSourceClaudePlugin": "Claude plugin {{plugin}}",
     "skillSourceAntigravityPlugin": "Antigravity plugin {{plugin}}",
-    "skillSourceClaudePlugins": "Claude plugins"
+    "skillSourceClaudePlugins": "Claude plugins",
+    "gitAmInProgress": "Finish or abort the git am in progress before committing.",
+    "noMergeInProgress": "There is no merge in progress.",
+    "rebaseStateChanged": "Rebase state changed while checking."
   }
 }

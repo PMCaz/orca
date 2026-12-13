@@ -5610,6 +5610,10 @@
       "connectionChanged": "The Orca server connection changed. Try again.",
       "targetCheckTimedOut": "Timed out confirming the executing Orca server.",
       "desktopUpdateRequired": "Update Orca desktop to edit this item or load its repository options."
+    },
+    "createReviewFailure": {
+      "baseAndTitleRequired": "base branch and title are required.",
+      "withDetail": "Create {{shortLabel}} failed: {{detail}}"
     }
   },
   "newWorkspace": {
@@ -9766,6 +9770,8 @@
   },
   "hostCopy": {
     "transcriptUnavailable": "Transcript unavailable",
-    "mcpServerRemoved": "Orca removed this server. Your next message restarts the chat without it."
+    "mcpServerRemoved": "Orca removed this server. Your next message restarts the chat without it.",
+    "gitAmInProgress": "Finish or abort the git am in progress before committing.",
+    "noMergeInProgress": "There is no merge in progress."
   }
 }
