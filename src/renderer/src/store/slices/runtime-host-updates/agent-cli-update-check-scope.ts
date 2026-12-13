@@ -70,3 +70,17 @@ export function setScopedEntry<K, V>(
   outer.set(hostKey, inner)
   inner.set(key, value)
 }
+
+/** The scope asked within `interval` whose answer covers `scope`: itself, or a full check, which reads every agent. */
+export function agentCliCheckScopeAskedWithin(
+  askedAt: ReadonlyMap<string, number> | undefined,
+  scope: string,
+  interval: number
+): string | null {
+  const now = Date.now()
+  return (
+    [scope, FULL_CHECK_SCOPE].find(
+      (asked) => now - (askedAt?.get(asked) ?? -Infinity) < interval
+    ) ?? null
+  )
+}
