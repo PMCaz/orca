@@ -41,9 +41,10 @@ async function writeCopy(file: string, contents: Buffer): Promise<void> {
   })
 }
 
-/** Keeps `folder` holding a private copy of each unified login file agy has in `sourceDir`, and
- *  none of those it doesn't have; none at all when `google` is false. A marker that is absent is
- *  never created. True when the folder now matches; false keeps whatever was there. */
+/** Keeps `folder` holding a private copy of agy's unified token from `sourceDir`, and of its
+ *  session marker only when both exist there; neither when the token is missing or `google` is
+ *  false. A marker is never created and never copied without its token. True when the folder now
+ *  matches; false keeps whatever was there. */
 export async function syncAgyUnifiedLogin(
   folder: string,
   sourceDir: string,
@@ -57,6 +58,11 @@ export async function syncAgyUnifiedLogin(
     // agy truncates, then writes: an empty token is mid-rewrite and must not replace a good copy.
     if (token !== null && token.length === 0) {
       return false
+    }
+    // A marker without its token reads to agy as an active unified session it can't sign in with,
+    // so without a source token any marker copy goes too.
+    if (token === null) {
+      sources.fill(null)
     }
     // Removed marker first, written token first: never a marker without its token.
     for (let i = AGY_UNIFIED_LOGIN_FILES.length - 1; i >= 0; i -= 1) {

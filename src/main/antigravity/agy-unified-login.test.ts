@@ -61,6 +61,15 @@ describe("agy's unified login in isolated homes", () => {
     expect(existsSync(join(slot, LEGACY))).toBe(false)
   })
 
+  it('never copies a marker without its token, and drops a marker copy left without one', async () => {
+    const { userHome } = userHomeWith({ marker: true })
+    const slot = tempDir()
+    writeFileSync(join(slot, MARKER), '')
+    expect(await copyAgyLoginIntoAppDataDir(slot, userHome, true)).toBe(true)
+    expect(existsSync(join(slot, MARKER))).toBe(false)
+    expect(existsSync(join(slot, UNIFIED))).toBe(false)
+  })
+
   it('removes unified copies after sign-out and for non-Google methods', async () => {
     const signedIn = userHomeWith({ unified: true, marker: true })
     const slot = tempDir()
